@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PequeAventura</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #dff7ff, #fff7d6);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #ff6b6b, #feca57, #1dd1a1, #54a0ff, #5f27cd);
+      color: white;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .music-btn {
+      background: rgba(255,255,255,.2);
+      border: 2px solid rgba(255,255,255,.4);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      background: rgba(255,255,255,.3);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.12);
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .welcome-emoji {
+      font-size: 4rem;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .name-box {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 500px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 3px solid #f5c542;
+      font-size: 1.2rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+      box-shadow: 0 6px 14px rgba(0,0,0,.12);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-main {
+      background: linear-gradient(90deg, #ff4d6d, #ff6b6b);
+      color: white;
+    }
+
+    .btn-back {
+      background: #6c5ce7;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .btn-soft {
+      background: #ffeaa7;
+      color: #333;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .menu-card {
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      border: 3px solid #dfe6e9;
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: .2s;
+      box-shadow: 0 8px 16px rgba(0,0,0,.08);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: #74b9ff;
+    }
+
+    .menu-card .icon {
+      font-size: 3.3rem;
+      margin-bottom: 10px;
+    }
+
+    .menu-card h3 {
+      margin-bottom: 8px;
+      color: #2d3436;
+    }
+
+    .menu-card p {
+      font-size: .95rem;
+      color: #555;
+    }
+
+    .score {
+      text-align: center;
+      font-size: 1.2rem;
+      margin: 14px 0;
+      font-weight: bold;
+      color: #6c5ce7;
+    }
+
+    /* COLORES */
+    .question-box {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .color-target {
+      width: 170px;
+      height: 170px;
+      border-radius: 24px;
+      margin: 0 auto 18px;
+      border: 6px solid #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .option-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: #f1f2f6;
+      transition: .2s;
+    }
+
+    .option-btn:hover {
+      transform: scale(1.04);
+      background: #dfe6e9;
+    }
+
+    /* NÚMEROS */
+    .number-big {
+      font-size: 6rem;
+      text-align: center;
+      margin: 20px 0;
+      color: #ff7675;
+      text-shadow: 2px 2px 0 #fff;
+    }
+
+    /* ANIMALES */
+    .animal-image {
+      font-size: 6rem;
+      text-align: center;
+      margin: 20px 0 10px;
+    }
+
+    .animal-name {
+      text-align: center;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #00b894;
+      font-weight: bold;
+    }
+
+    /* MEMORIA */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 650px;
+      margin: 20px auto;
+    }
+
+    .memory-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #74b9ff, #6c5ce7);
+      color: white;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 6px 14px rgba(0,0,0,.12);
+      transition: .2s;
+      font-weight: bold;
+    }
+
+    .memory-card:hover {
+      transform: scale(1.03);
+    }
+
+    .memory-card.flipped,
+    .memory-card.matched {
+      background: #ffffff;
+      color: #333;
+      border: 3px solid #74b9ff;
+    }
+
+    .result-box {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 14px;
+      min-height: 30px;
+      font-weight: bold;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 16px;
+      color: #777;
+      font-size: .95rem;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .buttons-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 700px) {
+      .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .topbar {
+        font-size: 1.3rem;
+      }
+
+      .number-big,
+      .animal-image {
+        font-size: 4.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIOS -->
+  <audio id="bgMusic" loop>
+    <source src="sounds/menu_music.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="correctSound">
+    <source src="sounds/correct.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="wrongSound">
+    <source src="sounds/wrong.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="clickSound">
+    <source src="sounds/pinpon.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="topbar">
+    🌈 PequeAventura 🎵🐶🔢🎨
+    <button class="music-btn" id="musicToggleBtn">🎵 Activar música</button>
+  </div>
+
+  <div class="container">
+
+    <!-- PANTALLA DE INICIO -->
+    <section id="pantallaInicio" class="card">
+      <div class="welcome-emoji">🧒👧✨</div>
+      <h1>¡Bienvenido a PequeAventura!</h1>
+      <p>Un videojuego educativo para aprender <b>colores</b>, <b>números</b>, <b>animales</b> y <b>memoria</b>.</p>
+      <p>Escribe el nombre del niño o niña para comenzar 🎉</p>
+
+      <div class="name-box">
+        <input type="text" id="nombreJugador" placeholder="Escribe tu nombre aquí" />
+        <button class="btn btn-main" id="btnEntrar">Entrar al juego 🚀</button>
+      </div>
+
+      <p class="footer-note">Proyecto educativo para preescolar 💡</p>
+    </section>
+
+    <!-- MENÚ -->
+    <section id="pantallaMenu" class="card hidden">
+      <h2 id="saludoJugador">¡Hola!</h2>
+      <p>Elige un minijuego para aprender y divertirte 🌟</p>
+
+      <div class="menu-grid">
+        <div class="menu-card" onclick="abrirJuego('colores')">
+          <div class="icon">🎨</div>
+          <h3>Colores</h3>
+          <p>Aprende a reconocer colores bonitos.</p>
+        </div>
+
+        <div class="menu-card" onclick="abrirJuego('numeros')">
+          <div class="icon">🔢</div>
+          <h3>Números</h3>
+          <p>Cuenta y reconoce números del 1 al 10.</p>
+        </div>
+
+        <div class="menu-card" onclick="abrirJuego('animales')">
+          <div class="icon">🐶</div>
+          <h3>Animales</h3>
+          <p>Observa al animal y adivina su nombre.</p>
+        </div>
+
+        <div class="menu-card" onclick="abrirJuego('memoria')">
+          <div class="icon">🧠</div>
+          <h3>Memoria</h3>
+          <p>Encuentra las parejas iguales.</p>
+        </div>
+      </div>
+
+      <div class="buttons-row">
+        <button class="btn btn-soft" id="btnReproducirMenu">▶️ Reproducir música</button>
+        <button class="btn btn-soft" id="btnPausarMenu">⏸️ Pausar música</button>
+      </div>
+    </section>
+
+    <!-- JUEGO COLORES -->
+    <section id="pantallaColores" class="card hidden">
+      <h2>🎨 Juego de Colores</h2>
+      <p>Observa el color y selecciona su nombre.</p>
+      <div class="score" id="scoreColores">Puntos: 0</div>
+
+      <div class="question-box">
+        <div id="colorTarget" class="color-target"></div>
+        <h3 id="textoColorPregunta">¿Qué color es este?</h3>
+      </div>
+
+      <div class="options-grid" id="colorOptions"></div>
+
+      <div class="result-box" id="colorResult"></div>
+
+      <div class="buttons-row">
+        <button class="btn btn-back" onclick="volverMenu()">⬅️ Volver al menú</button>
+      </div>
+    </section>
+
+    <!-- JUEGO NÚMEROS -->
+    <section id="pantallaNumeros" class="card hidden">
+      <h2>🔢 Juego de Números</h2>
+      <p>Mira el número y escoge la respuesta correcta.</p>
+      <div class="score" id="scoreNumeros">Puntos: 0</div>
+
+      <div class="number-big" id="numeroGrande">5</div>
+      <h3 class="center">¿Qué número es?</h3>
+
+      <div class="options-grid" id="numberOptions"></div>
+
+      <div class="result-box" id="numberResult"></div>
+
+      <div class="buttons-row">
+        <button class="btn btn-back" onclick="volverMenu()">⬅️ Volver al menú</button>
+      </div>
+    </section>
+
+    <!-- JUEGO ANIMALES -->
+    <section id="pantallaAnimales" class="card hidden">
+      <h2>🐶 Juego de Animales</h2>
+      <p>Observa el animal y selecciona su nombre.</p>
+      <div class="score" id="scoreAnimales">Puntos: 0</div>
+
+      <div class="animal-image" id="animalEmoji">🐶</div>
+      <div class="animal-name">¿Qué animal es?</div>
+
+      <div class="options-grid" id="animalOptions"></div>
+
+      <div class="result-box" id="animalResult"></div>
+
+      <div class="buttons-row">
+        <button class="btn btn-back" onclick="volverMenu()">⬅️ Volver al menú</button>
+      </div>
+    </section>
+
+    <!-- JUEGO MEMORIA -->
+    <section id="pantallaMemoria" class="card hidden">
+      <h2>🧠 Juego de Memoria</h2>
+      <p>Encuentra las parejas iguales.</p>
+      <div class="score" id="scoreMemoria">Parejas encontradas: 0</div>
+
+      <div class="memory-grid" id="memoryGrid"></div>
+
+      <div class="result-box" id="memoryResult"></div>
+
+      <div class="buttons-row">
+        <button class="btn btn-soft" onclick="iniciarMemoria()">🔄 Reiniciar memoria</button>
+        <button class="btn btn-back" onclick="volverMenu()">⬅️ Volver al menú</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================
+    // ELEMENTOS GENERALES
+    // =========================
+    const pantallaInicio = document.getElementById("pantallaInicio");
+    const pantallaMenu = document.getElementById("pantallaMenu");
+    const pantallaColores = document.getElementById("pantallaColores");
+    const pantallaNumeros = document.getElementById("pantallaNumeros");
+    const pantallaAnimales = document.getElementById("pantallaAnimales");
+    const pantallaMemoria = document.getElementById("pantallaMemoria");
+
+    const nombreJugadorInput = document.getElementById("nombreJugador");
+    const saludoJugador = document.getElementById("saludoJugador");
+    const btnEntrar = document.getElementById("btnEntrar");
+
+    const bgMusic = document.getElementById("bgMusic");
+    const correctSound = document.getElementById("correctSound");
+    const wrongSound = document.getElementById("wrongSound");
+    const clickSound = document.getElementById("clickSound");
+
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const btnReproducirMenu = document.getElementById("btnReproducirMenu");
+    const btnPausarMenu = document.getElementById("btnPausarMenu");
+
+    let musicaActiva = false;
+
+    function playClick() {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(() => {});
+    }
+
+    function playCorrect() {
+      correctSound.currentTime = 0;
+      correctSound.play().catch(() => {});
+    }
+
+    function playWrong() {
+      wrongSound.currentTime = 0;
+      wrongSound.play().catch(() => {});
+    }
+
+    function activarMusica() {
+      bgMusic.volume = 0.35;
+      bgMusic.play()
+        .then(() => {
+          musicaActiva = true;
+          musicToggleBtn.textContent = "🔇 Quitar música";
+        })
+        .catch(() => {
+          alert("Haz clic otra vez en un botón para activar la música 🎵");
+        });
+    }
+
+    function pausarMusica() {
+      bgMusic.pause();
+      musicaActiva = false;
+      musicToggleBtn.textContent = "🎵 Activar música";
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      playClick();
+      if (musicaActiva) {
+        pausarMusica();
+      } else {
+        activarMusica();
+      }
+    });
+
+    btnReproducirMenu.addEventListener("click", () => {
+      playClick();
+      activarMusica();
+    });
+
+    btnPausarMenu.addEventListener("click", () => {
+      playClick();
+      pausarMusica();
+    });
+
+    btnEntrar.addEventListener("click", () => {
+      playClick();
+
+      const nombre = nombreJugadorInput.value.trim();
+
+      if (nombre === "") {
+        alert("Por favor escribe un nombre para continuar 😊");
+        return;
+      }
+
+      saludoJugador.textContent = `¡Hola, ${nombre}! 👋`;
+      mostrarPantalla("menu");
+
+      // Intentar arrancar música al entrar
+      activarMusica();
+    });
+
+    function mostrarPantalla(nombre) {
+      pantallaInicio.classList.add("hidden");
+      pantallaMenu.classList.add("hidden");
+      pantallaColores.classList.add("hidden");
+      pantallaNumeros.classList.add("hidden");
+      pantallaAnimales.classList.add("hidden");
+      pantallaMemoria.classList.add("hidden");
+
+      if (nombre === "inicio") pantallaInicio.classList.remove("hidden");
+      if (nombre === "menu") pantallaMenu.classList.remove("hidden");
+      if (nombre === "colores") pantallaColores.classList.remove("hidden");
+      if (nombre === "numeros") pantallaNumeros.classList.remove("hidden");
+      if (nombre === "animales") pantallaAnimales.classList.remove("hidden");
+      if (nombre === "memoria") pantallaMemoria.classList.remove("hidden");
+    }
+
+    function abrirJuego(juego) {
+      playClick();
+      mostrarPantalla(juego);
+
+      if (juego === "colores") nuevaPreguntaColor();
+      if (juego === "numeros") nuevaPreguntaNumero();
+      if (juego === "animales") nuevaPreguntaAnimal();
+      if (juego === "memoria") iniciarMemoria();
+    }
+
+    function volverMenu() {
+      playClick();
+      mostrarPantalla("menu");
+    }
+
+    // =========================
+    // JUEGO DE COLORES
+    // =========================
+    const colores = [
+      { nombre: "Rojo", valor: "#ff4d4d" },
+      { nombre: "Azul", valor: "#3498db" },
+      { nombre: "Verde", valor: "#2ecc71" },
+      { nombre: "Amarillo", valor: "#f1c40f" },
+      { nombre: "Morado", valor: "#9b59b6" },
+      { nombre: "Naranja", valor: "#e67e22" },
+      { nombre: "Rosa", valor: "#fd79a8" },
+      { nombre: "Café", valor: "#8d6e63" }
+    ];
+
+    let scoreColores = 0;
+    let colorCorrecto = null;
+
+    const colorTarget = document.getElementById("colorTarget");
+    const colorOptions = document.getElementById("colorOptions");
+    const colorResult = document.getElementById("colorResult");
+    const scoreColoresEl = document.getElementById("scoreColores");
+
+    function mezclar(array) {
+      return [...array].sort(() => Math.random() - 0.5);
+    }
+
+    function nuevaPreguntaColor() {
+      colorResult.textContent = "";
+
+      colorCorrecto = colores[Math.floor(Math.random() * colores.length)];
+      colorTarget.style.background = colorCorrecto.valor;
+
+      const opciones = mezclar([
+        colorCorrecto.nombre,
+        ...mezclar(colores.filter(c => c.nombre !== colorCorrecto.nombre)).slice(0, 3).map(c => c.nombre)
+      ]);
+
+      colorOptions.innerHTML = "";
+
+      opciones.forEach(opcion => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opcion;
+        btn.onclick = () => validarColor(opcion);
+        colorOptions.appendChild(btn);
+      });
+    }
+
+    function validarColor(opcion) {
+      playClick();
+
+      if (opcion === colorCorrecto.nombre) {
+        scoreColores++;
+        scoreColoresEl.textContent = `Puntos: ${scoreColores}`;
+        colorResult.textContent = "¡Muy bien! 🎉";
+        colorResult.style.color = "#00b894";
+        playCorrect();
+      } else {
+        colorResult.textContent = `Ups, era ${colorCorrecto.nombre} 😅`;
+        colorResult.style.color = "#d63031";
+        playWrong();
+      }
+
+      setTimeout(nuevaPreguntaColor, 1100);
+    }
+
+    // =========================
+    // JUEGO DE NÚMEROS
+    // =========================
+    let scoreNumeros = 0;
+    let numeroCorrecto = 1;
+
+    const numeroGrande = document.getElementById("numeroGrande");
+    const numberOptions = document.getElementById("numberOptions");
+    const numberResult = document.getElementById("numberResult");
+    const scoreNumerosEl = document.getElementById("scoreNumeros");
+
+    function nuevaPreguntaNumero() {
+      numberResult.textContent = "";
+
+      numeroCorrecto = Math.floor(Math.random() * 10) + 1;
+      numeroGrande.textContent = numeroCorrecto;
+
+      let opciones = [numeroCorrecto];
+
+      while (opciones.length < 4) {
+        let n = Math.floor(Math.random() * 10) + 1;
+        if (!opciones.includes(n)) opciones.push(n);
+      }
+
+      opciones = mezclar(opciones);
+
+      numberOptions.innerHTML = "";
+
+      opciones.forEach(op => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = op;
+        btn.onclick = () => validarNumero(op);
+        numberOptions.appendChild(btn);
+      });
+    }
+
+    function validarNumero(opcion) {
+      playClick();
+
+      if (opcion === numeroCorrecto) {
+        scoreNumeros++;
+        scoreNumerosEl.textContent = `Puntos: ${scoreNumeros}`;
+        numberResult.textContent = "¡Correcto! 🌟";
+        numberResult.style.color = "#00b894";
+        playCorrect();
+      } else {
+        numberResult.textContent = `No 😅 era el ${numeroCorrecto}`;
+        numberResult.style.color = "#d63031";
+        playWrong();
+      }
+
+      setTimeout(nuevaPreguntaNumero, 1100);
+    }
+
+    // =========================
+    // JUEGO DE ANIMALES
+    // =========================
+    const animales = [
+      { emoji: "🐶", nombre: "Perro", opciones: ["Perro", "Gato", "Pájaro", "Pez"] },
+      { emoji: "🐱", nombre: "Gato", opciones: ["Conejo", "Gato", "Caballo", "Pato"] },
+      { emoji: "🐰", nombre: "Conejo", opciones: ["Conejo", "León", "Perro", "Vaca"] },
+      { emoji: "🦁", nombre: "León", opciones: ["Tigre", "León", "Pez", "Cerdo"] },
+      { emoji: "🐮", nombre: "Vaca", opciones: ["Vaca", "Caballo", "Gato", "Pato"] },
+      { emoji: "🐵", nombre: "Mono", opciones: ["Mono", "Ratón", "Oso", "Gallina"] },
+      { emoji: "🐸", nombre: "Rana", opciones: ["Rana", "Pato", "Pez", "Perro"] },
+      { emoji: "🦆", nombre: "Pato", opciones: ["Pato", "Vaca", "Conejo", "Gato"] }
+    ];
+
+    let scoreAnimales = 0;
+    let animalActual = null;
+
+    const animalEmoji = document.getElementById("animalEmoji");
+    const animalOptions = document.getElementById("animalOptions");
+    const animalResult = document.getElementById("animalResult");
+    const scoreAnimalesEl = document.getElementById("scoreAnimales");
+
+    function nuevaPreguntaAnimal() {
+      animalResult.textContent = "";
+
+      animalActual = animales[Math.floor(Math.random() * animales.length)];
+      animalEmoji.textContent = animalActual.emoji;
+
+      const opciones = mezclar(animalActual.opciones);
+      animalOptions.innerHTML = "";
+
+      opciones.forEach(op => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = op;
+        btn.onclick = () => validarAnimal(op);
+        animalOptions.appendChild(btn);
+      });
+    }
+
+    function validarAnimal(opcion) {
+      playClick();
+
+      if (opcion === animalActual.nombre) {
+        scoreAnimales++;
+        scoreAnimalesEl.textContent = `Puntos: ${scoreAnimales}`;
+        animalResult.textContent = "¡Sí! Muy bien 🐾";
+        animalResult.style.color = "#00b894";
+        playCorrect();
+      } else {
+        animalResult.textContent = `No 😅 era ${animalActual.nombre}`;
+        animalResult.style.color = "#d63031";
+        playWrong();
+      }
+
+      setTimeout(nuevaPreguntaAnimal, 1100);
+    }
+
+    // =========================
+    // JUEGO DE MEMORIA
+    // =========================
+    const memoryGrid = document.getElementById("memoryGrid");
+    const memoryResult = document.getElementById("memoryResult");
+    const scoreMemoriaEl = document.getElementById("scoreMemoria");
+
+    const memoryEmojisBase = ["🐶", "🐱", "🐸", "🦁", "🐵", "🐰"];
+    let memoryCards = [];
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let parejasEncontradas = 0;
+
+    function iniciarMemoria() {
+      memoryResult.textContent = "";
+      parejasEncontradas = 0;
+      scoreMemoriaEl.textContent = "Parejas encontradas: 0";
+
+      const pares = [...memoryEmojisBase, ...memoryEmojisBase];
+      memoryCards = mezclar(pares);
+
+      memoryGrid.innerHTML = "";
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+
+      memoryCards.forEach((emoji, index) => {
+        const card = document.createElement("div");
+        card.className = "memory-card";
+        card.dataset.emoji = emoji;
+        card.dataset.index = index;
+        card.textContent = "❓";
+        card.addEventListener("click", flipCard);
+        memoryGrid.appendChild(card);
+      });
+    }
+
+    function flipCard() {
+      if (lockBoard) return;
+      if (this.classList.contains("flipped") || this.classList.contains("matched")) return;
+
+      playClick();
+
+      this.classList.add("flipped");
+      this.textContent = this.dataset.emoji;
+
+      if (!firstCard) {
+        firstCard = this;
+        return;
+      }
+
+      secondCard = this;
+      lockBoard = true;
+
+      if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
+
+        parejasEncontradas++;
+        scoreMemoriaEl.textContent = `Parejas encontradas: ${parejasEncontradas}`;
+        memoryResult.textContent = "¡Pareja encontrada! 🎉";
+        memoryResult.style.color = "#00b894";
+        playCorrect();
+
+        resetMemoryTurn();
+
+        if (parejasEncontradas === memoryEmojisBase.length) {
+          memoryResult.textContent = "¡Ganaste el juego de memoria! 🏆";
+        }
+      } else {
+        memoryResult.textContent = "No son iguales 😅";
+        memoryResult.style.color = "#d63031";
+        playWrong();
+
+        setTimeout(() => {
+          firstCard.classList.remove("flipped");
+          secondCard.classList.remove("flipped");
+          firstCard.textContent = "❓";
+          secondCard.textContent = "❓";
+          resetMemoryTurn();
+        }, 900);
+      }
+    }
+
+    function resetMemoryTurn() {
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+    }
+
+    // Iniciar en pantalla de inicio
+    mostrarPantalla("inicio");
+  </script>
+</body>
+</html>
